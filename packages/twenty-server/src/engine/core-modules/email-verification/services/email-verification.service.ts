@@ -59,7 +59,10 @@ export class EmailVerificationService {
     verifyEmailRedirectPath?: string;
     verificationTrigger?: EmailVerificationTrigger;
   }) {
-    if (!this.twentyConfigService.get('IS_EMAIL_VERIFICATION_REQUIRED')) {
+    if (
+      verificationTrigger === EmailVerificationTrigger.SIGN_UP &&
+      !this.twentyConfigService.get('IS_EMAIL_VERIFICATION_REQUIRED')
+    ) {
       return { success: false };
     }
 
