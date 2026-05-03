@@ -15,6 +15,7 @@ import { useGetCurrentViewOnly } from '@/views/hooks/useGetCurrentViewOnly';
 import { Temporal } from 'temporal-polyfill';
 import { FieldMetadataType } from 'twenty-shared/types';
 import { isDefined } from 'twenty-shared/utils';
+import { isNonEmptyString } from '@sniptt/guards';
 
 export const useProcessCalendarCardDrop = () => {
   const store = useStore();
@@ -53,10 +54,26 @@ export const useProcessCalendarCardDrop = () => {
 
       if (!calendarFieldMetadata) return;
 
+      let effectiveTimeZone = userTimezone;
+
+      if (!isNonEmptyString(userTimezone)) {
+        effectiveTimeZone = 'UTC';
+      } else {
+        try {
+          (Temporal as any).TimeZone.from(userTimezone);
+        } catch {
+          // oxlint-disable-next-line no-console
+          console.warn(
+            `Invalid timezone "${userTimezone}" provided to useProcessCalendarCardDrop. Falling back to UTC.`,
+          );
+          effectiveTimeZone = 'UTC';
+        }
+      }
+
       const destinationRecordIds = store.get(
         calendarDayRecordIdsSelector({
           day: destinationPlainDate,
-          timeZone: userTimezone,
+          timeZone: effectiveTimeZone,
         }),
       );
 
@@ -113,17 +130,20 @@ export const useProcessCalendarCardDrop = () => {
           },
         });
       } else if (calendarFieldMetadata.type === FieldMetadataType.DATE_TIME) {
-        const newDate = isDefined(currentFieldValue)
+        let newDate: Temporal.ZonedDateTime;
+
+        const timeZoneToUse =
+          effectiveTimeZone === 'UTC' ? 'UTC' : effectiveTimeZone;
+
+        newDate = isDefined(currentFieldValue)
           ? Temporal.Instant.from(currentFieldValue)
-              .toZonedDateTimeISO(userTimezone)
+              .toZonedDateTimeISO(timeZoneToUse)
               .with({
                 day: destinationPlainDate.day,
                 month: destinationPlainDate.month,
                 year: destinationPlainDate.year,
               })
-          : Temporal.PlainDate.from(destinationPlainDate).toZonedDateTime(
-              userTimezone,
-            );
+          : destinationPlainDate.toZonedDateTime(timeZoneToUse);
 
         await updateOneRecord({
           objectNameSingular: objectMetadataItem.nameSingular,

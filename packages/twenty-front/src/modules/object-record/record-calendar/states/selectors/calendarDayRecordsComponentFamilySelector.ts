@@ -9,8 +9,10 @@ import { createAtomComponentFamilySelector } from '@/ui/utilities/state/jotai/ut
 import { isNonEmptyString } from '@sniptt/guards';
 
 import { Temporal } from 'temporal-polyfill';
+import { FieldMetadataType } from 'twenty-shared/types';
 import { isDefined, isSamePlainDate } from 'twenty-shared/utils';
-import { FieldMetadataType } from '~/generated-metadata/graphql';
+
+const warnedTimeZones = new Set<string>();
 
 export const calendarDayRecordIdsComponentFamilySelector =
   createAtomComponentFamilySelector<
@@ -52,6 +54,27 @@ export const calendarDayRecordIdsComponentFamilySelector =
           instanceId,
         });
 
+        let effectiveTimeZone = timeZone;
+
+        if (!isNonEmptyString(timeZone)) {
+          effectiveTimeZone = 'UTC';
+        } else {
+          try {
+            (Temporal as any).TimeZone.from(timeZone);
+          } catch {
+            if (!warnedTimeZones.has(timeZone)) {
+              // oxlint-disable-next-line no-console
+              console.warn(
+                `Invalid timezone "${timeZone}" provided to calendarDayRecordIdsComponentFamilySelector. Falling back to UTC.`,
+              );
+
+              warnedTimeZones.add(timeZone);
+            }
+
+            effectiveTimeZone = 'UTC';
+          }
+        }
+
         const recordIds = allRecordIds.filter((recordId) => {
           const record = get(recordStoreFamilyState, recordId);
 
@@ -61,12 +84,24 @@ export const calendarDayRecordIdsComponentFamilySelector =
             return false;
           }
 
-          const recordDateAsPlainDateInTimeZone =
-            fieldMetadataItem.type === FieldMetadataType.DATE
-              ? Temporal.PlainDate.from(recordDate)
-              : Temporal.Instant.from(recordDate)
-                  .toZonedDateTimeISO(timeZone)
-                  .toPlainDate();
+          let recordDateAsPlainDateInTimeZone: Temporal.PlainDate;
+
+          try {
+            if (fieldMetadataItem.type === FieldMetadataType.DATE) {
+              recordDateAsPlainDateInTimeZone =
+                Temporal.PlainDate.from(recordDate);
+            } else if (fieldMetadataItem.type === FieldMetadataType.DATE_TIME) {
+              const instant = Temporal.Instant.from(recordDate);
+
+              recordDateAsPlainDateInTimeZone = instant
+                .toZonedDateTimeISO(effectiveTimeZone)
+                .toPlainDate();
+            } else {
+              return false;
+            }
+          } catch {
+            return false;
+          }
 
           return isSamePlainDate(day, recordDateAsPlainDateInTimeZone);
         });
