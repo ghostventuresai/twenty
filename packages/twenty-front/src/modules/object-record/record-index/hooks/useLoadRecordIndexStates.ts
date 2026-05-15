@@ -73,7 +73,7 @@ export const useLoadRecordIndexStates = () => {
 
   const { setRecordGroupsFromViewGroups } = useSetRecordGroups();
 
-  const loadRecordIndexStates = useCallback(
+  const syncRecordIndexViewFields = useCallback(
     (view: View, objectMetadataItem: EnrichedObjectMetadataItem) => {
       const activeFieldMetadataItems = objectMetadataItem.fields.filter(
         (field) => field.isActive && !isHiddenSystemField(field),
@@ -128,6 +128,84 @@ export const useLoadRecordIndexStates = () => {
         .map(mapViewFieldToRecordField)
         .filter(isDefined);
 
+      const recordIndexId = getRecordIndexIdFromObjectNamePluralAndViewId(
+        objectMetadataItem.namePlural,
+        view.id,
+      );
+
+      const currentRecordFieldsAtom =
+        currentRecordFieldsComponentState.atomFamily({
+          instanceId: recordIndexId,
+        });
+
+      const hasInitializedFieldsAtom =
+        hasInitializedCurrentRecordFieldsComponentFamilyState.atomFamily({
+          instanceId: recordIndexId,
+          familyKey: { viewId: view.id },
+        });
+
+      store.set(
+        atom(null, (get, batchSet) => {
+          const existingFieldDefs = get(recordIndexFieldDefinitionsState.atom);
+
+          if (!isDeeplyEqual(existingFieldDefs, newFieldDefinitions)) {
+            batchSet(
+              recordIndexFieldDefinitionsState.atom,
+              newFieldDefinitions,
+            );
+          }
+
+          for (const viewField of view.viewFields) {
+            const viewFieldMetadataType = objectMetadataItem.fields?.find(
+              (field) => field.id === viewField.fieldMetadataId,
+            )?.type;
+
+            const existingAggregateOp = get(
+              viewFieldAggregateOperationState.atomFamily({
+                viewFieldId: viewField.id,
+              }),
+            );
+
+            const convertedViewFieldAggregateOp = isDefined(
+              viewField.aggregateOperation,
+            )
+              ? convertAggregateOperationToExtendedAggregateOperation(
+                  viewField.aggregateOperation,
+                  viewFieldMetadataType,
+                )
+              : viewField.aggregateOperation;
+
+            if (existingAggregateOp !== convertedViewFieldAggregateOp) {
+              batchSet(
+                viewFieldAggregateOperationState.atomFamily({
+                  viewFieldId: viewField.id,
+                }),
+                convertedViewFieldAggregateOp,
+              );
+            }
+          }
+
+          const existingRecordFields = get(currentRecordFieldsAtom);
+
+          if (!isDeeplyEqual(existingRecordFields, recordFields)) {
+            batchSet(currentRecordFieldsAtom, recordFields);
+          }
+
+          batchSet(hasInitializedFieldsAtom, true);
+        }),
+      );
+    },
+    [store],
+  );
+
+  const loadRecordIndexStates = useCallback(
+    (view: View, objectMetadataItem: EnrichedObjectMetadataItem) => {
+      const filterableFieldMetadataItems = store.get(
+        availableFieldMetadataItemsForFilterFamilySelector.selectorFamily({
+          objectMetadataItemId: objectMetadataItem.id,
+        }),
+      );
+
       const allFilterableFields = getFilterableFields(objectMetadataItem);
       const recordFilters = mapViewFiltersToFilters(
         view.viewFilters,
@@ -170,10 +248,6 @@ export const useLoadRecordIndexStates = () => {
         view.id,
       );
 
-      const currentRecordFieldsAtom =
-        currentRecordFieldsComponentState.atomFamily({
-          instanceId: recordIndexId,
-        });
       const currentRecordFiltersAtom =
         currentRecordFiltersComponentState.atomFamily({
           instanceId: recordIndexId,
@@ -187,11 +261,6 @@ export const useLoadRecordIndexStates = () => {
           instanceId: recordIndexId,
         });
 
-      const hasInitializedFieldsAtom =
-        hasInitializedCurrentRecordFieldsComponentFamilyState.atomFamily({
-          instanceId: recordIndexId,
-          familyKey: { viewId: view.id },
-        });
       const hasInitializedFiltersAtom =
         hasInitializedCurrentRecordFiltersComponentFamilyState.atomFamily({
           instanceId: recordIndexId,
@@ -203,49 +272,10 @@ export const useLoadRecordIndexStates = () => {
           familyKey: { viewId: view.id },
         });
 
+      syncRecordIndexViewFields(view, objectMetadataItem);
+
       store.set(
         atom(null, (get, batchSet) => {
-          const existingFieldDefs = get(recordIndexFieldDefinitionsState.atom);
-          if (!isDeeplyEqual(existingFieldDefs, newFieldDefinitions)) {
-            batchSet(
-              recordIndexFieldDefinitionsState.atom,
-              newFieldDefinitions,
-            );
-          }
-
-          for (const viewField of view.viewFields) {
-            const viewFieldMetadataType = objectMetadataItem.fields?.find(
-              (field) => field.id === viewField.fieldMetadataId,
-            )?.type;
-
-            const existingAggregateOp = get(
-              viewFieldAggregateOperationState.atomFamily({
-                viewFieldId: viewField.id,
-              }),
-            );
-
-            const convertedViewFieldAggregateOp = isDefined(
-              viewField.aggregateOperation,
-            )
-              ? convertAggregateOperationToExtendedAggregateOperation(
-                  viewField.aggregateOperation,
-                  viewFieldMetadataType,
-                )
-              : viewField.aggregateOperation;
-
-            if (existingAggregateOp !== convertedViewFieldAggregateOp) {
-              batchSet(
-                viewFieldAggregateOperationState.atomFamily({
-                  viewFieldId: viewField.id,
-                }),
-                convertedViewFieldAggregateOp,
-              );
-            }
-          }
-
-          batchSet(currentRecordFieldsAtom, recordFields);
-          batchSet(hasInitializedFieldsAtom, true);
-
           batchSet(currentRecordFiltersAtom, recordFilters);
           batchSet(currentRecordFilterGroupsAtom, recordFilterGroups);
           batchSet(hasInitializedFiltersAtom, true);
@@ -311,10 +341,12 @@ export const useLoadRecordIndexStates = () => {
       recordIndexShouldHideEmptyRecordGroupsAtom,
       getFieldMetadataItemByIdOrThrow,
       setRecordGroupsFromViewGroups,
+      syncRecordIndexViewFields,
     ],
   );
 
   return {
     loadRecordIndexStates,
+    syncRecordIndexViewFields,
   };
 };
