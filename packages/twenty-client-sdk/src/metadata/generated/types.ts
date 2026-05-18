@@ -56,10 +56,10 @@ export default {
         181,
         184,
         187,
-        200,
-        225,
-        261,
+        201,
+        226,
         262,
+        263,
         293,
         302,
         303,
@@ -500,7 +500,7 @@ export default {
                 1
             ]
         },
-        "PermissionFlag": {
+        "RolePermissionFlag": {
             "id": [
                 3
             ],
@@ -706,6 +706,9 @@ export default {
             ],
             "applicationTokenPair": [
                 33
+            ],
+            "applicationVariables": [
+                15
             ],
             "__typename": [
                 1
@@ -946,10 +949,10 @@ export default {
                 3
             ],
             "relation": [
-                199
+                200
             ],
             "morphRelations": [
-                199
+                200
             ],
             "object": [
                 55
@@ -1008,7 +1011,7 @@ export default {
                 45
             ],
             "objectMetadata": [
-                207,
+                208,
                 {
                     "paging": [
                         48,
@@ -1021,7 +1024,7 @@ export default {
                 }
             ],
             "indexFieldMetadatas": [
-                205,
+                206,
                 {
                     "paging": [
                         48,
@@ -1266,7 +1269,7 @@ export default {
                 46
             ],
             "fields": [
-                212,
+                213,
                 {
                     "paging": [
                         48,
@@ -1279,7 +1282,7 @@ export default {
                 }
             ],
             "indexMetadatas": [
-                210,
+                211,
                 {
                     "paging": [
                         48,
@@ -1518,6 +1521,9 @@ export default {
             "subFieldName": [
                 1
             ],
+            "relationTargetFieldMetadataId": [
+                3
+            ],
             "viewId": [
                 3
             ],
@@ -1579,6 +1585,9 @@ export default {
             ],
             "direction": [
                 67
+            ],
+            "subFieldName": [
+                1
             ],
             "viewId": [
                 3
@@ -1878,7 +1887,7 @@ export default {
                 146
             ],
             "billingEntitlements": [
-                224
+                225
             ],
             "hasValidEnterpriseKey": [
                 6
@@ -1979,7 +1988,7 @@ export default {
                 20
             ],
             "deletedWorkspaceMembers": [
-                223
+                224
             ],
             "hasPassword": [
                 6
@@ -1991,7 +2000,7 @@ export default {
                 17
             ],
             "availableWorkspaces": [
-                222
+                223
             ],
             "__typename": [
                 1
@@ -3116,7 +3125,7 @@ export default {
                 1
             ]
         },
-        "BillingMeteredProductUsage": {
+        "BillingResourceCreditUsage": {
             "productKey": [
                 137
             ],
@@ -3860,9 +3869,41 @@ export default {
                 1
             ]
         },
+        "ApplicationRegistrationVariableDTO": {
+            "id": [
+                3
+            ],
+            "key": [
+                1
+            ],
+            "value": [
+                1
+            ],
+            "description": [
+                1
+            ],
+            "isSecret": [
+                6
+            ],
+            "isRequired": [
+                6
+            ],
+            "isFilled": [
+                6
+            ],
+            "createdAt": [
+                4
+            ],
+            "updatedAt": [
+                4
+            ],
+            "__typename": [
+                1
+            ]
+        },
         "Relation": {
             "type": [
-                200
+                201
             ],
             "sourceObjectMetadata": [
                 55
@@ -3911,10 +3952,10 @@ export default {
         },
         "IndexConnection": {
             "pageInfo": [
-                202
+                203
             ],
             "edges": [
-                201
+                202
             ],
             "__typename": [
                 1
@@ -3933,10 +3974,10 @@ export default {
         },
         "IndexIndexFieldMetadatasConnection": {
             "pageInfo": [
-                202
+                203
             ],
             "edges": [
-                204
+                205
             ],
             "__typename": [
                 1
@@ -3955,10 +3996,10 @@ export default {
         },
         "IndexObjectMetadataConnection": {
             "pageInfo": [
-                202
+                203
             ],
             "edges": [
-                206
+                207
             ],
             "__typename": [
                 1
@@ -3977,10 +4018,10 @@ export default {
         },
         "ObjectConnection": {
             "pageInfo": [
-                202
+                203
             ],
             "edges": [
-                206
+                207
             ],
             "__typename": [
                 1
@@ -3988,10 +4029,10 @@ export default {
         },
         "ObjectIndexMetadatasConnection": {
             "pageInfo": [
-                202
+                203
             ],
             "edges": [
-                201
+                202
             ],
             "__typename": [
                 1
@@ -4010,10 +4051,10 @@ export default {
         },
         "ObjectFieldsConnection": {
             "pageInfo": [
-                202
+                203
             ],
             "edges": [
-                211
+                212
             ],
             "__typename": [
                 1
@@ -4021,10 +4062,10 @@ export default {
         },
         "FieldConnection": {
             "pageInfo": [
-                202
+                203
             ],
             "edges": [
-                211
+                212
             ],
             "__typename": [
                 1
@@ -4094,7 +4135,7 @@ export default {
                 174
             ],
             "workspace": [
-                217
+                218
             ],
             "__typename": [
                 1
@@ -4163,7 +4204,7 @@ export default {
                 1
             ],
             "sso": [
-                220
+                221
             ],
             "__typename": [
                 1
@@ -4171,10 +4212,10 @@ export default {
         },
         "AvailableWorkspaces": {
             "availableWorkspacesForSignIn": [
-                221
+                222
             ],
             "availableWorkspacesForSignUp": [
-                221
+                222
             ],
             "__typename": [
                 1
@@ -4202,7 +4243,7 @@ export default {
         },
         "BillingEntitlement": {
             "key": [
-                225
+                226
             ],
             "value": [
                 6
@@ -4240,7 +4281,7 @@ export default {
                 1
             ],
             "records": [
-                226
+                227
             ],
             "__typename": [
                 1
@@ -4310,10 +4351,10 @@ export default {
         },
         "AvailableWorkspacesAndAccessTokens": {
             "tokens": [
-                234
+                235
             ],
             "availableWorkspaces": [
-                222
+                223
             ],
             "__typename": [
                 1
@@ -4365,7 +4406,7 @@ export default {
                 32
             ],
             "workspace": [
-                239
+                240
             ],
             "__typename": [
                 1
@@ -4414,7 +4455,7 @@ export default {
         },
         "AuthTokens": {
             "tokens": [
-                234
+                235
             ],
             "__typename": [
                 1
@@ -4455,7 +4496,7 @@ export default {
                 32
             ],
             "workspace": [
-                239
+                240
             ],
             "__typename": [
                 1
@@ -4477,7 +4518,7 @@ export default {
                 1
             ],
             "dailyUsage": [
-                250
+                251
             ],
             "__typename": [
                 1
@@ -4494,7 +4535,7 @@ export default {
                 193
             ],
             "timeSeries": [
-                250
+                251
             ],
             "periodStart": [
                 4
@@ -4503,7 +4544,7 @@ export default {
                 4
             ],
             "userDailyUsage": [
-                251
+                252
             ],
             "__typename": [
                 1
@@ -4660,13 +4701,13 @@ export default {
                 1
             ],
             "driver": [
-                261
-            ],
-            "status": [
                 262
             ],
+            "status": [
+                263
+            ],
             "verificationRecords": [
-                259
+                260
             ],
             "verifiedAt": [
                 4
@@ -4716,7 +4757,7 @@ export default {
                 1
             ],
             "location": [
-                264
+                265
             ],
             "__typename": [
                 1
@@ -4744,13 +4785,13 @@ export default {
         },
         "ImapSmtpCaldavConnectionParameters": {
             "IMAP": [
-                266
+                267
             ],
             "SMTP": [
-                266
+                267
             ],
             "CALDAV": [
-                266
+                267
             ],
             "__typename": [
                 1
@@ -4770,7 +4811,7 @@ export default {
                 3
             ],
             "connectionParameters": [
-                267
+                268
             ],
             "__typename": [
                 1
@@ -4782,23 +4823,6 @@ export default {
             ],
             "connectedAccountId": [
                 1
-            ],
-            "__typename": [
-                1
-            ]
-        },
-        "PostgresCredentials": {
-            "id": [
-                3
-            ],
-            "user": [
-                1
-            ],
-            "password": [
-                1
-            ],
-            "workspaceId": [
-                3
             ],
             "__typename": [
                 1
@@ -5104,7 +5128,7 @@ export default {
                 1
             ],
             "connectionParameters": [
-                267
+                268
             ],
             "lastSignedInAt": [
                 4
@@ -5945,7 +5969,7 @@ export default {
             "listPlans": [
                 150
             ],
-            "getMeteredProductsUsage": [
+            "getResourceCreditUsage": [
                 149
             ],
             "findWorkspaceInvitations": [
@@ -6074,7 +6098,7 @@ export default {
                 }
             ],
             "objectRecordCounts": [
-                208
+                209
             ],
             "object": [
                 55,
@@ -6086,7 +6110,7 @@ export default {
                 }
             ],
             "objects": [
-                209,
+                210,
                 {
                     "paging": [
                         48,
@@ -6108,7 +6132,7 @@ export default {
                 }
             ],
             "indexMetadatas": [
-                203,
+                204,
                 {
                     "paging": [
                         48,
@@ -6157,7 +6181,7 @@ export default {
                 }
             ],
             "fields": [
-                213,
+                214,
                 {
                     "paging": [
                         48,
@@ -6295,7 +6319,7 @@ export default {
                 }
             ],
             "checkUserExists": [
-                247,
+                248,
                 {
                     "email": [
                         1,
@@ -6307,7 +6331,7 @@ export default {
                 }
             ],
             "checkWorkspaceInviteHashIsValid": [
-                248,
+                249,
                 {
                     "inviteHash": [
                         1,
@@ -6325,7 +6349,7 @@ export default {
                 }
             ],
             "validatePasswordResetToken": [
-                242,
+                243,
                 {
                     "passwordResetToken": [
                         1,
@@ -6373,7 +6397,7 @@ export default {
                 }
             ],
             "findApplicationRegistrationVariables": [
-                5,
+                199,
                 {
                     "applicationRegistrationId": [
                         1,
@@ -6428,7 +6452,7 @@ export default {
                 }
             ],
             "getSSOIdentityProviders": [
-                218
+                219
             ],
             "eventLogs": [
                 289,
@@ -6467,7 +6491,7 @@ export default {
                 }
             ],
             "getConnectedImapSmtpCaldavAccount": [
-                268,
+                269,
                 {
                     "id": [
                         3,
@@ -6476,7 +6500,7 @@ export default {
                 }
             ],
             "getAutoCompleteAddress": [
-                263,
+                264,
                 {
                     "address": [
                         1,
@@ -6495,7 +6519,7 @@ export default {
                 }
             ],
             "getAddressDetails": [
-                265,
+                266,
                 {
                     "placeId": [
                         1,
@@ -6508,27 +6532,24 @@ export default {
                 }
             ],
             "getUsageAnalytics": [
-                252,
+                253,
                 {
                     "input": [
                         334
                     ]
                 }
             ],
-            "getPostgresCredentials": [
-                270
-            ],
             "findManyPublicDomains": [
-                258
+                259
             ],
             "getEmailingDomains": [
-                260
+                261
             ],
             "findManyMarketplaceApps": [
-                256
+                257
             ],
             "findMarketplaceAppDetail": [
-                257,
+                258,
                 {
                     "universalIdentifier": [
                         1,
@@ -7196,7 +7217,7 @@ export default {
             "cancelSwitchBillingInterval": [
                 152
             ],
-            "setMeteredSubscriptionPrice": [
+            "setResourceCreditSubscriptionPrice": [
                 152,
                 {
                     "priceId": [
@@ -7208,7 +7229,7 @@ export default {
             "endSubscriptionTrialPeriod": [
                 148
             ],
-            "cancelSwitchMeteredPrice": [
+            "cancelSwitchResourceCreditPrice": [
                 152
             ],
             "deleteWorkspaceInvitation": [
@@ -7630,7 +7651,7 @@ export default {
                 }
             ],
             "upsertRowLevelPermissionPredicates": [
-                228,
+                229,
                 {
                     "input": [
                         416,
@@ -7987,7 +8008,7 @@ export default {
                 }
             ],
             "getAuthorizationUrlForSSO": [
-                237,
+                238,
                 {
                     "input": [
                         442,
@@ -7996,7 +8017,7 @@ export default {
                 }
             ],
             "getLoginTokenFromCredentials": [
-                246,
+                247,
                 {
                     "email": [
                         1,
@@ -8022,7 +8043,7 @@ export default {
                 }
             ],
             "signIn": [
-                235,
+                236,
                 {
                     "email": [
                         1,
@@ -8044,7 +8065,7 @@ export default {
                 }
             ],
             "verifyEmailAndGetLoginToken": [
-                243,
+                244,
                 {
                     "emailVerificationToken": [
                         1,
@@ -8064,7 +8085,7 @@ export default {
                 }
             ],
             "verifyEmailAndGetWorkspaceAgnosticToken": [
-                235,
+                236,
                 {
                     "emailVerificationToken": [
                         1,
@@ -8080,7 +8101,7 @@ export default {
                 }
             ],
             "getAuthTokensFromOTP": [
-                245,
+                246,
                 {
                     "otp": [
                         1,
@@ -8100,7 +8121,7 @@ export default {
                 }
             ],
             "signUp": [
-                235,
+                236,
                 {
                     "email": [
                         1,
@@ -8122,7 +8143,7 @@ export default {
                 }
             ],
             "signUpInWorkspace": [
-                240,
+                241,
                 {
                     "email": [
                         1,
@@ -8153,13 +8174,13 @@ export default {
                 }
             ],
             "signUpInNewWorkspace": [
-                240
-            ],
-            "generateTransientToken": [
                 241
             ],
+            "generateTransientToken": [
+                242
+            ],
             "getAuthTokensFromLoginToken": [
-                245,
+                246,
                 {
                     "loginToken": [
                         1,
@@ -8172,7 +8193,7 @@ export default {
                 }
             ],
             "authorizeApp": [
-                233,
+                234,
                 {
                     "clientId": [
                         1,
@@ -8194,7 +8215,7 @@ export default {
                 }
             ],
             "renewToken": [
-                245,
+                246,
                 {
                     "appToken": [
                         1,
@@ -8203,7 +8224,7 @@ export default {
                 }
             ],
             "generateApiKeyToken": [
-                244,
+                245,
                 {
                     "apiKeyId": [
                         3,
@@ -8216,7 +8237,7 @@ export default {
                 }
             ],
             "emailPasswordResetLink": [
-                236,
+                237,
                 {
                     "email": [
                         1,
@@ -8228,7 +8249,7 @@ export default {
                 }
             ],
             "updatePasswordViaResetToken": [
-                238,
+                239,
                 {
                     "passwordResetToken": [
                         1,
@@ -8329,7 +8350,7 @@ export default {
                 }
             ],
             "initiateOTPProvisioning": [
-                231,
+                232,
                 {
                     "loginToken": [
                         1,
@@ -8342,10 +8363,10 @@ export default {
                 }
             ],
             "initiateOTPProvisioningForAuthenticatedUser": [
-                231
+                232
             ],
             "deleteTwoFactorAuthenticationMethod": [
-                230,
+                231,
                 {
                     "twoFactorAuthenticationMethodId": [
                         3,
@@ -8354,7 +8375,7 @@ export default {
                 }
             ],
             "verifyTwoFactorAuthenticationMethodForAuthenticatedUser": [
-                232,
+                233,
                 {
                     "otp": [
                         1,
@@ -8396,7 +8417,7 @@ export default {
                 }
             ],
             "resendEmailVerificationToken": [
-                214,
+                215,
                 {
                     "email": [
                         1,
@@ -8430,7 +8451,7 @@ export default {
                 75
             ],
             "checkCustomDomainValidRecords": [
-                227
+                228
             ],
             "installApplication": [
                 6,
@@ -8463,7 +8484,7 @@ export default {
                 }
             ],
             "createOIDCIdentityProvider": [
-                219,
+                220,
                 {
                     "input": [
                         455,
@@ -8472,7 +8493,7 @@ export default {
                 }
             ],
             "createSAMLIdentityProvider": [
-                219,
+                220,
                 {
                     "input": [
                         456,
@@ -8481,7 +8502,7 @@ export default {
                 }
             ],
             "deleteSSOIdentityProvider": [
-                215,
+                216,
                 {
                     "input": [
                         457,
@@ -8490,7 +8511,7 @@ export default {
                 }
             ],
             "editSSOIdentityProvider": [
-                216,
+                217,
                 {
                     "input": [
                         458,
@@ -8508,7 +8529,7 @@ export default {
                 }
             ],
             "impersonate": [
-                249,
+                250,
                 {
                     "userId": [
                         3,
@@ -8539,7 +8560,7 @@ export default {
                 }
             ],
             "saveImapSmtpCaldavAccount": [
-                269,
+                270,
                 {
                     "accountOwnerId": [
                         3,
@@ -8567,14 +8588,8 @@ export default {
                     ]
                 }
             ],
-            "enablePostgresProxy": [
-                270
-            ],
-            "disablePostgresProxy": [
-                270
-            ],
             "createPublicDomain": [
-                258,
+                259,
                 {
                     "domain": [
                         1,
@@ -8586,7 +8601,7 @@ export default {
                 }
             ],
             "updatePublicDomain": [
-                258,
+                259,
                 {
                     "domain": [
                         1,
@@ -8607,7 +8622,7 @@ export default {
                 }
             ],
             "checkPublicDomainValidRecords": [
-                227,
+                228,
                 {
                     "domain": [
                         1,
@@ -8616,14 +8631,14 @@ export default {
                 }
             ],
             "createEmailingDomain": [
-                260,
+                261,
                 {
                     "domain": [
                         1,
                         "String!"
                     ],
                     "driver": [
-                        261,
+                        262,
                         "EmailingDomainDriver!"
                     ]
                 }
@@ -8638,7 +8653,7 @@ export default {
                 }
             ],
             "verifyEmailingDomain": [
-                260,
+                261,
                 {
                     "id": [
                         1,
@@ -8671,7 +8686,7 @@ export default {
                 6
             ],
             "createDevelopmentApplication": [
-                253,
+                254,
                 {
                     "universalIdentifier": [
                         1,
@@ -8693,7 +8708,7 @@ export default {
                 }
             ],
             "syncApplication": [
-                254,
+                255,
                 {
                     "manifest": [
                         15,
@@ -8702,7 +8717,7 @@ export default {
                 }
             ],
             "uploadApplicationFile": [
-                255,
+                256,
                 {
                     "file": [
                         342,
@@ -8917,6 +8932,9 @@ export default {
             "subFieldName": [
                 1
             ],
+            "relationTargetFieldMetadataId": [
+                3
+            ],
             "viewId": [
                 3
             ],
@@ -8953,6 +8971,9 @@ export default {
             ],
             "subFieldName": [
                 1
+            ],
+            "relationTargetFieldMetadataId": [
+                3
             ],
             "__typename": [
                 1
@@ -9142,6 +9163,9 @@ export default {
             "subFieldName": [
                 1
             ],
+            "relationTargetFieldMetadataId": [
+                3
+            ],
             "__typename": [
                 1
             ]
@@ -9187,6 +9211,9 @@ export default {
             "direction": [
                 67
             ],
+            "subFieldName": [
+                1
+            ],
             "viewId": [
                 3
             ],
@@ -9208,6 +9235,9 @@ export default {
         "UpdateViewSortInputUpdates": {
             "direction": [
                 67
+            ],
+            "subFieldName": [
+                1
             ],
             "__typename": [
                 1
@@ -11157,7 +11187,7 @@ export default {
                 }
             ],
             "logicFunctionLogs": [
-                229,
+                230,
                 {
                     "input": [
                         468,
