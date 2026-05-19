@@ -2,12 +2,10 @@ import { t } from '@lingui/core/macro';
 import {
   differenceInDays,
   formatDistance,
-  isToday,
-  isTomorrow,
-  isYesterday,
   type Locale,
   startOfDay,
 } from 'date-fns';
+import { Temporal } from 'temporal-polyfill';
 
 export const formatDateISOStringToRelativeDate = ({
   isoDate,
@@ -19,12 +17,24 @@ export const formatDateISOStringToRelativeDate = ({
   localeCatalog: Locale;
 }) => {
   const now = new Date();
+
+  if (isDayMaximumPrecision && isoDate.length === 10) {
+    const targetPlainDate = Temporal.PlainDate.from(isoDate);
+    const todayPlainDate = Temporal.Now.plainDateISO();
+    const diffDays = todayPlainDate.until(targetPlainDate).days;
+
+    if (diffDays === 0) return t`Today`;
+    if (diffDays === -1) return t`Yesterday`;
+    if (diffDays === 1) return t`Tomorrow`;
+
+    return formatDistance(
+      startOfDay(new Date(isoDate + 'T00:00:00')),
+      startOfDay(now),
+      { addSuffix: true, locale: localeCatalog },
+    );
+  }
+
   const targetDate = new Date(isoDate);
-
-  if (isDayMaximumPrecision && isToday(targetDate)) return t`Today`;
-  if (isDayMaximumPrecision && isYesterday(targetDate)) return t`Yesterday`;
-  if (isDayMaximumPrecision && isTomorrow(targetDate)) return t`Tomorrow`;
-
   const isWithin24h = Math.abs(differenceInDays(targetDate, now)) < 1;
 
   if (isDayMaximumPrecision || !isWithin24h)
