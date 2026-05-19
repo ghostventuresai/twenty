@@ -1,7 +1,6 @@
 import { type FieldActorValue } from '@/object-record/record-field/ui/types/FieldMetadata';
 
 import { t } from '@lingui/core/macro';
-import { useMemo } from 'react';
 import { ConnectedAccountProvider } from 'twenty-shared/types';
 import { AvatarOrIcon, Chip } from 'twenty-ui/components';
 import {
@@ -17,6 +16,7 @@ import {
   IconSettingsAutomation,
   IconUpload,
   IconWebhook,
+  type IconComponent,
 } from 'twenty-ui/display';
 
 type ActorDisplayProps = Partial<FieldActorValue> & {
@@ -43,6 +43,38 @@ const PROVIDERS_ICON_MAPPING = {
   },
 };
 
+const getLeftIcon = ({
+  source,
+  context,
+}: Pick<ActorDisplayProps, 'source' | 'context'>):
+  | IconComponent
+  | undefined => {
+  switch (source) {
+    case 'API':
+      return IconApi;
+    case 'IMPORT':
+      return IconUpload;
+    case 'EMAIL':
+      return PROVIDERS_ICON_MAPPING.EMAIL[context?.provider ?? 'default'];
+    case 'CALENDAR':
+      return (
+        PROVIDERS_ICON_MAPPING.CALENDAR[
+          context?.provider as keyof typeof PROVIDERS_ICON_MAPPING.CALENDAR
+        ] ?? PROVIDERS_ICON_MAPPING.CALENDAR.default
+      );
+    case 'SYSTEM':
+      return IconRobot;
+    case 'WORKFLOW':
+      return IconSettingsAutomation;
+    case 'WEBHOOK':
+      return IconWebhook;
+    case 'APPLICATION':
+      return IconPlug;
+    default:
+      return undefined;
+  }
+};
+
 export const ActorDisplay = ({
   name,
   source,
@@ -50,32 +82,7 @@ export const ActorDisplay = ({
   avatarUrl,
   context,
 }: ActorDisplayProps) => {
-  const LeftIcon = useMemo(() => {
-    switch (source) {
-      case 'API':
-        return IconApi;
-      case 'IMPORT':
-        return IconUpload;
-      case 'EMAIL':
-        return PROVIDERS_ICON_MAPPING.EMAIL[context?.provider ?? 'default'];
-      case 'CALENDAR':
-        return (
-          PROVIDERS_ICON_MAPPING.CALENDAR[
-            context?.provider as keyof typeof PROVIDERS_ICON_MAPPING.CALENDAR
-          ] ?? PROVIDERS_ICON_MAPPING.CALENDAR.default
-        );
-      case 'SYSTEM':
-        return IconRobot;
-      case 'WORKFLOW':
-        return IconSettingsAutomation;
-      case 'WEBHOOK':
-        return IconWebhook;
-      case 'APPLICATION':
-        return IconPlug;
-      default:
-        return undefined;
-    }
-  }, [source, context?.provider]);
+  const LeftIcon = getLeftIcon({ source, context });
 
   const isIconInverted =
     source === 'API' || source === 'IMPORT' || source === 'SYSTEM';
